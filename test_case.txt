@@ -1,0 +1,86 @@
+========================================
+TEST CASE 1: STAFF ACCESS SYSTEM SETTINGS
+========================================
+
+Request:
+GET /api/v1/system/settings
+
+Header:
+X-User-Role: STAFF
+
+Expected Result:
+Status Code: 403
+
+Response:
+{
+    "error": "Permission Denied"
+}
+
+
+========================================
+TEST CASE 2: ADMIN ACCESS SYSTEM SETTINGS
+========================================
+
+Request:
+GET /api/v1/system/settings
+
+Header:
+X-User-Role: ADMIN
+
+Expected Result:
+Status Code: 200
+
+Response:
+{
+    "message": "You can access system settings"
+}
+
+
+========================================
+TEST CASE 3: HR ACCESS SALARY API
+========================================
+
+Request:
+GET /api/v1/salary/modify
+
+Header:
+X-User-Role: HR
+
+Expected Result:
+Status Code: 200
+
+
+========================================
+TEST CASE 4: STAFF ACCESS SALARY API
+========================================
+
+Request:
+GET /api/v1/salary/modify
+
+Header:
+X-User-Role: STAFF
+
+Expected Result:
+Status Code: 403
+
+Response:
+{
+    "error": "Permission Denied"
+}
+
+
+========================================
+TEST CASE 5: INVALID CORS ORIGIN
+========================================
+
+Request Header:
+Origin: https://evil-attacker.xyz
+
+Expected Result:
+Server does not return:
+
+Access-Control-Allow-Origin:
+https://evil-attacker.xyz
+
+Therefore, the browser will not allow the
+malicious website to read the API response.
